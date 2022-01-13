@@ -6,9 +6,9 @@ Follow https://book.cakephp.org/4/en/appendices/4-0-upgrade-guide.html with thes
 
 Legend 
 
-(N) change not generated automatically by migration tool
-(B) breaking change between Cake3 e Cake4
-(B?) possibile breaking change tra Cake3 e Cake4 (da capire)
+* (**N**) change not generated automatically by migration tool
+* (**B**) breaking change between Cake3 e Cake4
+* (**B?**) possibile breaking change tra Cake3 e Cake4 (da capire)
 
 ## Test cases
 
@@ -16,46 +16,46 @@ Legend
 
 * public function tearDown() ==> public function tearDown(): void
 
-* [improvement, not necessary] (N) extends ConsoleIntegrationTestCase  ==>  use ConsoleIntegrationTestTrait
+* [improvement, not necessary] (**N**) extends ConsoleIntegrationTestCase  ==>  use ConsoleIntegrationTestTrait
 
-* (N) $this->fixtureManager ==>  static::$fixtureManager
+* (**N**) $this->fixtureManager ==>  static::$fixtureManager
 
 * remove @expectedException & @expectedExceptionMessage annotations ==> $this->expectException() - $this->expectExceptionMessage()
 
-* (B?) static::assertEquals($expected, $relations, '', 0, 10, true) ==>
+* (**B?**) static::assertEquals($expected, $relations, '', 0, 10, true) ==>
     static::assertEquals($expected, $relations, '');
     static::assertEqualsCanonicalizing($expected, $relations, '');
     static::assertEqualsWithDelta($expected, $relations, 0, '');
 
 ### Fixtures
 
-* (N) public function init() ==> public function init(): void
+* (**N**) public function init() ==> public function init(): void
 
 ## Src
 
-* (N) (B) Cache::clear(false, '#####'); ==>  Cache::clear('#####'');
+* (**N**) (**B**) Cache::clear(false, '#####'); ==>  Cache::clear('#####'');
 
 * public function initialize() ==> public function initialize(): void
     controllers, commands,...
 
-* (N) public function implementedEvents() ==> public function implementedEvents(): array
+* (**N**) public function implementedEvents() ==> public function implementedEvents(): array
 
-* (N) public function startup() ==> public function startup(): void
+* (**N**) public function startup() ==> public function startup(): void
 
-* (N) `$this->log($e, 'warning');` where `$e` is an Exception replaced with `$this->log($e->getMessage(), 'warning');`
+* (**N**) `$this->log($e, 'warning');` where `$e` is an Exception replaced with `$this->log($e->getMessage(), 'warning');`
 
 ### Shells & Commands
 
-* (N) public function getOptionParser() ==> public function getOptionParser(): ConsoleOptionParser
+* (**N**) public function getOptionParser() ==> public function getOptionParser(): ConsoleOptionParser
 
 ### Authorize classes
 
-* (N) public function authorize($user, ServerRequest $request) ==> public function authorize($user, ServerRequest $request): bool
+* (**N**) public function authorize($user, ServerRequest $request) ==> public function authorize($user, ServerRequest $request): bool
 
 ### Controllers
 
-* (B) public function beforeFilter(Event $event) ==> public function beforeFilter(EventInterface $event)
-* from `$this->set('_serialize', ['result'])` to `$this->viewBuilder()->setOption('serialize', ['result'])`
+* (**B**) public function beforeFilter(Event $event) ==> public function beforeFilter(EventInterface $event)
+* (**N**) from `$this->set('_serialize', ['result'])` to `$this->viewBuilder()->setOption('serialize', ['result'])`
 
 ### Components
 
@@ -65,7 +65,7 @@ Legend
 
 * public function initialize(array $config) ==> public function initialize(array $config): void
 
-* (B) beforeRules, beforeSave, beforeDelete, beforeFind, afterSave, afterDelete, afterFind methods `Event $event` argument => `EventInterface $event`
+* (**B**) beforeRules, beforeSave, beforeDelete, beforeFind, afterSave, afterDelete, afterFind methods `Event $event` argument => `EventInterface $event`
 
 #### Tables
 
@@ -73,6 +73,6 @@ Legend
 
 * buildRules(RulesChecker $rules) => buildRules(RulesChecker $rules): \Cake\ORM\RulesChecker
 
-* (N) (B) protected function _initializeSchema(TableSchema $schema) ==> protected function _initializeSchema(TableSchemaInterface $schema): TableSchemaInterface
+* (**N**) (**B**) protected function _initializeSchema(TableSchema $schema) ==> protected function _initializeSchema(TableSchemaInterface $schema): TableSchemaInterface
 
 

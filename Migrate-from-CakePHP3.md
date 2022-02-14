@@ -46,6 +46,8 @@ Legend
 
 * (**N**) `$this->log($e, 'warning');` where `$e` is an Exception replaced with `$this->log($e->getMessage(), 'warning');`
 
+* use of `__d('bedita', '...') now requires a configuration in bootstrap or elsewhere via `I18n::config` that can be something minimal like ```I18n::config('bedita', function ($name, $locale) { return new Package('default'); });```
+
 ### Shells & Commands
 
 * (**N**) public function getOptionParser() ==> public function getOptionParser(): ConsoleOptionParser

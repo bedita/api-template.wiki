@@ -35,6 +35,8 @@ Legend
 
 * (**N**) (**B**) Cache::clear(false, '#####'); ==>  Cache::clear('#####'');
 
+* (**B**) `App::className()` now returns `null` and not `false` on failure
+
 * public function initialize() ==> public function initialize(): void
     controllers, commands,...
 
@@ -59,6 +61,8 @@ Legend
 
 ### Components
 
+* (**N**) use `getController()->getRequest()` since `$request` controller attrib is now protected
+* (**N**) use `getController()->getResponse()` since `$response` controller attrib is now protected
 * public function initialize(array $config) ==> public function initialize(array $config): void
 
 ### Models - Behaviors, Entities, Tables

@@ -27,6 +27,8 @@ Legend
     static::assertEqualsCanonicalizing($expected, $relations, '');
     static::assertEqualsWithDelta($expected, $relations, 0, '');
 
+* (**B**) (see below on `Cache::read()`) from `static::assertFalse(Cache::read(...))` => `static::assertNull(Cache::read(...))` 
+
 ### Fixtures
 
 * (**N**) public function init() ==> public function init(): void
@@ -49,6 +51,8 @@ Legend
 * (**N**) `$this->log($e, 'warning');` where `$e` is an Exception replaced with `$this->log($e->getMessage(), 'warning');`
 
 * use of `__d('bedita', '...')` now requires a configuration in bootstrap or elsewhere via `I18n::config` that can be something minimal like ```I18n::config('bedita', function ($name, $locale) { return new Package('default'); });```
+
+* (**N**) use `{foo}` instead of `:foo` in routing rules (deprecation)
 
 ### Shells & Commands
 

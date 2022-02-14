@@ -68,6 +68,7 @@ Legend
 
 * (**B**) public function beforeFilter(Event $event) ==> public function beforeFilter(EventInterface $event)
 * (**N**) from `$this->set('_serialize', ['result'])` to `$this->viewBuilder()->setOption('serialize', ['result'])`
+* (**B**) `viewVars` are now accessible only via `viewBuilder()`- use `$this->viewBuilder()->getVar()` or `$this->viewBuilder()->hasVar()`
 
 ### Components
 

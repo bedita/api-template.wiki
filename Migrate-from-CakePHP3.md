@@ -77,6 +77,8 @@ Legend
 
 #### Tables
 
+* (**N**) `newEntity()` method has changed signature, at least one argument is needed from no args `newEntity()` => `newEntity([])` 
+
 * validationDefault(Validator $validator) => validationDefault(Validator $validator): Validator
 
 * buildRules(RulesChecker $rules) => buildRules(RulesChecker $rules): \Cake\ORM\RulesChecker

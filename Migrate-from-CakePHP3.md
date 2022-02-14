@@ -54,6 +54,8 @@ Legend
 
 * (**N**) use `{foo}` instead of `:foo` in routing rules (deprecation)
 
+* (**N**) don't use special chars like `*` in cache key strings
+
 ### Shells & Commands
 
 * (**N**) public function getOptionParser() ==> public function getOptionParser(): ConsoleOptionParser

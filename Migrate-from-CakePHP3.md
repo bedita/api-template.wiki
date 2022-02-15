@@ -7,8 +7,8 @@ Follow https://book.cakephp.org/4/en/appendices/4-0-upgrade-guide.html with thes
 Legend 
 
 * (**N**) change not generated automatically by migration tool
-* (**B**) breaking change between Cake3 e Cake4
-* (**B?**) possibile breaking change tra Cake3 e Cake4 (da capire)
+* (**B**) breaking change between Cake3 and Cake4
+* (**B?**) possibile breaking change between Cake3 and Cake4 (to investigate)
 * (**D**) deprecations
 
 ## Test cases
@@ -36,22 +36,20 @@ Legend
 
 ## Src
 
-* (**B**) changed signature. `Cache::clear(false, '#####');` ==>  `Cache::clear('#####'');`
+* (**N**)(**B**) changed signature. `Cache::clear(false, '#####');` ==>  `Cache::clear('#####'');`
 
-* (**B**) `App::className()` now returns `null` and not `false` on failure
+* (**N**)(**B**) `App::className()` now returns `null` and not `false` on failure
 
-* (**B**) `Cache::read()` now returns `null` and not `false` on data missing/expired or failure
+* (**N**)(**B**) `Cache::read()` now returns `null` and not `false` on data missing/expired or failure
 
-* public function initialize() ==> public function initialize(): void
+* (**B?**) public function initialize() ==> public function initialize(): void
     controllers, commands,...
 
 * (**N**) public function implementedEvents() ==> public function implementedEvents(): array
 
-* (**N**) public function startup() ==> public function startup(): void
+* (**N**)(**B?**) public function startup() ==> public function startup(): void
 
 * (**N**) `$this->log($e, 'warning');` where `$e` is an Exception replaced with `$this->log($e->getMessage(), 'warning');`
-
-* use of `__d('bedita', '...')` now requires a configuration in bootstrap or elsewhere via `I18n::config` that can be something minimal like ```I18n::config('bedita', function ($name, $locale) { return new Package('default'); });```
 
 * (**N**) use `{foo}` instead of `:foo` in routing rules (deprecation)
 
@@ -77,11 +75,11 @@ Legend
 
 * (**N**) use `getController()->getRequest()` since `$request` controller attrib is now protected
 * (**N**) use `getController()->getResponse()` since `$response` controller attrib is now protected
-* public function initialize(array $config) ==> public function initialize(array $config): void
+* (**B?**) `public function initialize(array $config)` ==> `public function initialize(array $config): void`
 
 ### Models - Behaviors, Entities, Tables
 
-* public function initialize(array $config) ==> public function initialize(array $config): void
+* (**B?**) `public function initialize(array $config)` ==> `public function initialize(array $config): void`
 
 * (**B**) beforeRules, beforeSave, beforeDelete, beforeFind, afterSave, afterDelete, afterFind methods `Event $event` argument => `EventInterface $event`
 

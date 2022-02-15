@@ -1,4 +1,3 @@
-
 Follow https://book.cakephp.org/4/en/appendices/4-0-upgrade-guide.html with these caveats, also for subsequent releases
 * use https://github.com/bedita/app/blob/master/src/Application.php as reference for `Application.php` - a complete class review is probably needed
 * replace `src/Shell/ConsoleShell.php` with `src/Command/ConsoleCommand.php` from https://github.com/bedita/app/blob/master/src/Command/ConsoleCommand.php
@@ -92,6 +91,10 @@ Legend
 * buildRules(RulesChecker $rules) => buildRules(RulesChecker $rules): \Cake\ORM\RulesChecker
 
 * (**N**) (**B**) protected function _initializeSchema(TableSchema $schema) ==> protected function _initializeSchema(TableSchemaInterface $schema): TableSchemaInterface
+
+#### Entities
+
+* (**N**)(** B **) `unsetProperty()` => `unset()` 
 
 ### Middleware
 

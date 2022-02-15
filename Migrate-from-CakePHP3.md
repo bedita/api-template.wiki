@@ -36,7 +36,7 @@ Legend
 
 ## Src
 
-* (**N**) (**B**) Cache::clear(false, '#####'); ==>  Cache::clear('#####'');
+* (**B**) changed signature. `Cache::clear(false, '#####');` ==>  `Cache::clear('#####'');`
 
 * (**B**) `App::className()` now returns `null` and not `false` on failure
 

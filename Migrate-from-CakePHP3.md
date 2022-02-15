@@ -9,6 +9,7 @@ Legend
 * (**N**) change not generated automatically by migration tool
 * (**B**) breaking change between Cake3 e Cake4
 * (**B?**) possibile breaking change tra Cake3 e Cake4 (da capire)
+* (**D**) deprecations
 
 ## Test cases
 
@@ -92,4 +93,6 @@ Legend
 
 * (**N**) (**B**) protected function _initializeSchema(TableSchema $schema) ==> protected function _initializeSchema(TableSchemaInterface $schema): TableSchemaInterface
 
+### Middleware
 
+* (**D**) should implement `MiddlewareInterface` with `process()` method instead of `__invoke()`

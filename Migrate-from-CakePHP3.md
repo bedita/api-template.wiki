@@ -57,6 +57,8 @@ Legend
 
 * (**N**) don't use special chars like `*` in cache key strings
 
+* (**N**) in `bootstrap.php` `I18n::translators()->registerLoader()` must return a `Package` object, not a callable
+
 ### Shells & Commands
 
 * (**N**) public function getOptionParser() ==> public function getOptionParser(): ConsoleOptionParser

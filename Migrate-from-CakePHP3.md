@@ -67,8 +67,8 @@ Legend
 ### Controllers
 
 * (**B**) public function beforeFilter(Event $event) ==> public function beforeFilter(EventInterface $event)
-* (**N**) from `$this->set('_serialize', ['result'])` to `$this->viewBuilder()->setOption('serialize', ['result'])`
-* (**B**) `viewVars` are now accessible only via `viewBuilder()`- use `$this->viewBuilder()->getVar()` or `$this->viewBuilder()->hasVar()`
+* (**N**)(**B**) from `$this->set('_serialize', ['result'])` to `$this->viewBuilder()->setOption('serialize', ['result'])`
+* (**N**)(**B**) `viewVars` are now accessible only via `viewBuilder()`- use `$this->viewBuilder()->getVar()` or `$this->viewBuilder()->hasVar()`
 
 ### Components
 
@@ -95,7 +95,12 @@ Legend
 #### Entities
 
 * (**N**)(** B **) `unsetProperty()` => `unset()` 
+* (**D **) `isNew($value)` => `setNew($value)` 
 
 ### Middleware
 
 * (**D**) should implement `MiddlewareInterface` with `process()` method instead of `__invoke()`
+
+### View
+
+* (**N**) in `JsonApiView:72` use ```parent::_dataToSerialize($serialize)``` - `JsonView::_dataToSerialize()` changed signature
